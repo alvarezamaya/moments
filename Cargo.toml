@@ -11,7 +11,7 @@ repository = "https://github.com/alvarezamaya/moments"
 categories = ["mathematics", "algorithms"]
 keywords = ["statistics", "streaming", "variance", "summation", "floating-point"]
 
-publish = false
+publish = ["crates-io"]
 exclude = ["/.github/", "/pyproject.toml", "/moments_py.pyi"]
 
 [dependencies]

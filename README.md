@@ -17,6 +17,17 @@ them into batches affects the result.
 
 You can also use the Rust accumulators from [C, C++ and Python](#language-bindings).
 
+## Installation
+
+From your Rust project directory, add `moments` from crates.io.
+
+```sh
+cargo add moments
+```
+
+The crate requires Rust 1.86 or later and the standard library. Its only
+runtime dependency is `smallvec`. The license is Apache-2.0.
+
 ## Merge and remove a batch
 
 The observations `1.0`, `2.0` and `3.0` sum to 6. What happens when
@@ -220,16 +231,12 @@ because the enum is non-exhaustive.
 
 ## Using a local checkout
 
-From the consuming Rust project, point Cargo at the directory containing
-the `moments` manifest. The following command assumes you checked out
-`moments` next to your project.
+If you checked out `moments` next to your project, you can use the local
+source by running the following command from your project directory.
 
 ```sh
 cargo add --path ../moments
 ```
-
-The crate requires Rust 1.86 or later and the standard library. Its only
-runtime dependency is `smallvec`. The license is Apache-2.0.
 
 From the `moments` directory, you can run the tests and open the
 documentation in your browser.
@@ -254,9 +261,9 @@ All three bindings use the same Rust implementations of `Moments` and
 The C++ wrapper calls the C ABI. Build the library for both from the
 repository root with `cargo build --locked --release -p moments-ffi`.
 
-The Python extension calls Rust directly through PyO3 and keeps its own
-Cargo manifest and lockfile. To install it from the same checkout, run
-`python -m pip install .` in a virtual environment. NumPy is optional.
+Install the Python package with `python -m pip install moments-py` and
+import `moments_py`. The extension calls Rust directly through PyO3.
+NumPy is optional.
 
 ## References
 

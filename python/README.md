@@ -5,6 +5,21 @@ remove known observations without replaying the data. The Rust core stores
 the exact count, sum and sum of squares. Each query rounds once to binary64.
 The Python module has no runtime dependencies.
 
+## Installation
+
+In a virtual environment with GIL-enabled CPython 3.11 or later, install
+`moments-py` from PyPI.
+
+```sh
+python -m pip install moments-py
+```
+
+## Merge and remove a batch
+
+Import `moments_py` with an underscore. In this example, the large value
+in `block` hides the original sum of 6 when the result is rounded. Removing
+the block recovers the original sum and both variances.
+
 ```python
 from moments_py import Moments, ExactSum
 
@@ -101,15 +116,7 @@ values from 0 to 255. Multidimensional buffers raise `ValueError`. Lists and
 generators are consumed in one pass without materializing a second list.
 NumPy is optional.
 
-## Installation and development
-
-Use a virtual environment and standard GIL-enabled CPython 3.11 or newer.
-With the wheels in a local directory named `dist`, install the matching binary
-without a compiler or network access.
-
-```sh
-python -m pip install --no-index --only-binary=:all: --find-links=dist moments-py
-```
+## Building from a checkout
 
 To build from a checkout, install Rust 1.86 or newer. From the repository
 root, run the following in a virtual environment.
@@ -120,7 +127,7 @@ python -m unittest discover -s python/tests -v
 ```
 
 Install NumPy in the same environment to enable the additional array tests.
-To build a local wheel and source distribution explicitly, run
+You can also use maturin to build a wheel and a source distribution locally.
 
 ```sh
 python -m pip install "maturin>=1.12,<2"
@@ -128,8 +135,7 @@ maturin build --locked --release --sdist --out dist
 ```
 
 The Python crate has its own Cargo manifest and lockfile. It links directly
-to the Rust crate. PyO3 targets the CPython 3.11 stable ABI. One wheel per
-platform spans supported GIL-enabled Python minors. The CI workflow builds
-Linux x86-64 and ARM64 (glibc 2.17+), macOS universal2, Windows x64, and
-one source distribution. It tests installed wheels and uploads build
-artifacts without publishing to an index.
+to the Rust crate. PyO3 targets the CPython 3.11 stable ABI, so one wheel
+per platform covers the supported GIL-enabled CPython versions. CI builds
+and tests wheels for Linux x86-64 and ARM64 (glibc 2.17+), macOS universal2
+and Windows x64.

@@ -20,8 +20,11 @@ its root. The approval, registry and GitHub Release jobs should be skipped.
 
 ## Enable live releases later
 
-Rehearsals work while the repository is private and `publish = false`.
-Complete these steps only when preparing the first public release.
+You can rehearse while the repository is private. The workflow requires
+a public repository for a live release. A local `cargo publish` can upload
+`moments` to crates.io even while the repository is private.
+
+Complete these steps when preparing the first public release.
 
 1. Make the repository public. In **Settings → Environments**, configure
    `release` with a required reviewer. If you both dispatch and approve, leave
@@ -33,10 +36,10 @@ Complete these steps only when preparing the first public release.
 3. On [PyPI](https://pypi.org/manage/account/publishing/), configure a
    pending Trusted Publisher for `moments-py`, owner `alvarezamaya`, repository
    `moments`, workflow `release.yml` and environment `pypi`.
-4. In the root Cargo manifest only, replace `publish = false` with
-   `publish = ["crates-io"]`. Keep both binding crates private. Set all three
-   package versions to the same stable `X.Y.Z`, refresh both lockfiles as
-   needed and update installation instructions. Commit and push to `main`.
+4. Check that the root manifest allows only `publish = ["crates-io"]` and
+   both binding crates keep `publish = false`. Check that all three package
+   versions match the intended stable `X.Y.Z` release. If you change them,
+   refresh both lockfiles, commit the changes and push to `main`.
 
 ## Publish from a clean checkout
 
