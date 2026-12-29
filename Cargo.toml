@@ -7,6 +7,7 @@ license = "Apache-2.0"
 
 description = "Incremental and mergeable statistics with exact accumulation and checked subtraction"
 readme = "README.md"
+repository = "https://github.com/alvarezamaya/moments"
 categories = ["mathematics", "algorithms"]
 keywords = ["statistics", "streaming", "variance", "summation", "floating-point"]
 

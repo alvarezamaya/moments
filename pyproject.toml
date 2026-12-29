@@ -7,14 +7,26 @@ name = "moments-py"
 dynamic = ["version"]
 description = "Exact accumulation for incremental sums, means and variances"
 readme = "python/README.md"
+authors = [{ name = "Victor Alvarez" }]
 requires-python = ">=3.11"
 license = "Apache-2.0"
+keywords = ["statistics", "streaming", "variance", "summation", "floating-point"]
 classifiers = [
     "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
     "Programming Language :: Python :: Implementation :: CPython",
     "Programming Language :: Rust",
     "Topic :: Scientific/Engineering :: Mathematics",
+    "Typing :: Typed",
 ]
+
+[project.urls]
+Homepage = "https://github.com/alvarezamaya/moments/tree/main/python#readme"
+Repository = "https://github.com/alvarezamaya/moments"
+Issues = "https://github.com/alvarezamaya/moments/issues"
 
 [tool.maturin]
 manifest-path = "python/Cargo.toml"
