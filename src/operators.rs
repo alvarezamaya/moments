@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 //! Assignment delegates to transactional methods. Expressions use the
 //! same path, cloning only when their left operand is borrowed.
 use crate::{ExactSum, Moments, arithmetic::Expansion};

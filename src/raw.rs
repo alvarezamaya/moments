@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 //! Integer contributions and storage for the two exact raw moments.
 
 /// A finite binary64 value is sign × m × 2^(e − 1074).

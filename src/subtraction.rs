@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 //! Transactional subtraction of a scalar or a dense population.
 //!
 //! Each observation contributes to a fixed set of radix positions. Neither

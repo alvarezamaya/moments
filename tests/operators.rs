@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 use moments::{Error, ExactSum, MAX_COUNT, Moments, arithmetic::Expansion};
 use std::panic::{AssertUnwindSafe, catch_unwind};
 

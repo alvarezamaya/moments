@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 //! Evaluate nQ − S² without normalizing the three signed digits of S.
 //! The proof and rounding contract live in [crate::variance].
 use super::{Dense, Digits, rounded};

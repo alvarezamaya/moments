@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 use moments::Error;
 use moments::arithmetic::{Expansion, fast_two_sum, two_product, two_sum};
 use num_bigint::BigInt;

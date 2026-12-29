@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 //! Differential checks using an independent integer residual and cloned storage.
 use crate::{
     Error, MAX_COUNT, Moments, combine,

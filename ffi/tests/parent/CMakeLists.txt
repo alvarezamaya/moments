@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+
 # An external project consuming a private copy of Cargo's artifacts.
 cmake_minimum_required(VERSION 3.21)
 project(downstream LANGUAGES C)

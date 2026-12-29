@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 from collections.abc import Iterable
 from typing import Any, Final, Self, SupportsFloat, SupportsIndex, TypeAlias, final
 

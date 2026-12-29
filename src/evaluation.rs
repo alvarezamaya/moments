@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 mod compact;
 use crate::raw::Dense;
 pub(crate) use compact::compact_numerator;

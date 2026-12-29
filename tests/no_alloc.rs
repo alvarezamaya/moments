@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 //! Test-only allocator. Count calls on this thread so parallel tests and
 //! the test runner cannot affect the measurement.
 use moments::{Error, Moments};

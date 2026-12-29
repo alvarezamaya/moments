@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 //! Differential checks using pairwise distances, independent of both raw moments.
 use moments::{MAX_COUNT, Moments};
 use num_bigint::BigInt;

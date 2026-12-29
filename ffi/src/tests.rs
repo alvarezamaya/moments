@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 //! Fault injection uses the real staging and panic boundary. No test hooks
 //! or special sentinel values are present in the exported functions.
 use super::*;

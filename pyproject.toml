@@ -10,6 +10,7 @@ readme = "python/README.md"
 authors = [{ name = "Victor Alvarez" }]
 requires-python = ">=3.11"
 license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
 keywords = ["statistics", "streaming", "variance", "summation", "floating-point"]
 classifiers = [
     "Programming Language :: Python :: 3 :: Only",

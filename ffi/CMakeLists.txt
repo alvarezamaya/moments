@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+
 # Consume the libraries already built by Cargo.
 cmake_minimum_required(VERSION 3.21)
 project(moments_c LANGUAGES C)

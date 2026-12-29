@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 //! Error-free transforms and floating-point expansions.
 //!
 //! At 2<sup>53</sup>, the next larger `f64` is two units away. Adding

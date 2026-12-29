@@ -13,9 +13,11 @@ Run this workflow as the repository owner. No tag, registry account or
 signing key is needed for a rehearsal. Pull requests and pushes to `main`
 run ordinary CI. Only a manual dispatch starts this workflow.
 
-The rehearsal runs both CI workflows against the dispatch commit. It packages
-the Rust crate, checks the four tested wheels and one source distribution, and
-records their SHA-256 checksums in the summary and the candidate artifact.
+The rehearsal runs both CI workflows against the dispatch commit. It checks
+that the Rust crate, the four tested wheels and the Python source distribution
+each contain the repository copies of `LICENSE` and `NOTICE`. It also checks
+that the Python metadata lists both files. The summary and the candidate
+artifact include SHA-256 checksums for all six distributions.
 Download the artifact, unpack it and run `shasum -a 256 -c SHA256SUMS` from
 its root. The approval, registry and GitHub Release jobs should be skipped.
 

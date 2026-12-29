@@ -6,9 +6,12 @@ import re
 import shutil
 import subprocess
 import sys
+import tarfile
 import tempfile
 import tomllib
+from email.parser import BytesHeaderParser
 from pathlib import Path
+from zipfile import ZipFile
 
 
 def git(*args):
@@ -81,6 +84,37 @@ def plan():
         print(f"tag_object={tag_object}", file=out)
 
 
+def check_license_files(package: Path, root: str):
+    """Verify the license and notice in each distribution without unpacking it."""
+    names = ("LICENSE", "NOTICE")
+    metadata = None
+    if package.suffix == ".whl":
+        info = f"{root}.dist-info"
+        with ZipFile(package) as wheel:
+            files = {name: wheel.read(f"{info}/licenses/{name}") for name in names}
+            metadata = wheel.read(f"{info}/METADATA")
+    else:
+        members = names if package.suffix == ".crate" else (*names, "PKG-INFO")
+        with tarfile.open(package, "r:gz") as archive:
+            files = {}
+            for name in members:
+                member = archive.getmember(f"{root}/{name}")
+                if not member.isfile():
+                    raise SystemExit(f"{package.name}: expected a regular {name} file")
+                files[name] = archive.extractfile(member).read()
+            metadata = files.get("PKG-INFO")
+
+    for name in names:
+        # Windows checkouts may use CRLF.
+        expected = Path(name).read_bytes().replace(b"\r\n", b"\n")
+        if files[name].replace(b"\r\n", b"\n") != expected:
+            raise SystemExit(f"{package.name}: {name} differs from the repository")
+    if metadata is not None:
+        headers = BytesHeaderParser().parsebytes(metadata)
+        if not set(names).issubset(headers.get_all("License-File", [])):
+            raise SystemExit(f"{package.name}: incomplete License-File metadata")
+
+
 def collect():
     """Check each runner's output before flattening the four artifacts."""
     version = os.environ["VERSION"]
@@ -109,9 +143,11 @@ def collect():
             matches = list(folder.glob(pattern))
             if len(matches) != 1 or not matches[0].is_file():
                 raise SystemExit(f"Expected one {pattern} in {name}")
+            check_license_files(matches[0], stem)
             shutil.copyfile(matches[0], dist / matches[0].name)
 
     crate = Path(f"target/package/moments-{version}.crate")
+    check_license_files(crate, crate.stem)
     Path("bundle/rust").mkdir()
     shutil.copyfile(crate, Path("bundle/rust") / crate.name)
 
