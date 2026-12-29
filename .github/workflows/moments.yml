@@ -2,6 +2,7 @@ name: moments
 
 on:
   push:
+    branches: [main]
   pull_request:
   workflow_dispatch:
   workflow_call:
@@ -173,3 +174,25 @@ jobs:
         run: |
           llvm-profdata merge -sparse target/raw -o target/all.profdata
           python .github/ci/coverage_report.py | tee -a "$GITHUB_STEP_SUMMARY"
+
+  # Required on main. A skipped job can satisfy a required check, so run
+  # this check even when a prerequisite failed, was cancelled or was skipped.
+  native-ci:
+    name: native-ci
+    needs: [test, lint, quality, coverage]
+    if: always()
+    permissions: {}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    steps:
+      - name: Require every native check to pass
+        env:
+          TEST: ${{ needs.test.result }}
+          LINT: ${{ needs.lint.result }}
+          QUALITY: ${{ needs.quality.result }}
+          COVERAGE: ${{ needs.coverage.result }}
+        run: |
+          test "$TEST" = success
+          test "$LINT" = success
+          test "$QUALITY" = success
+          test "$COVERAGE" = success

@@ -65,8 +65,8 @@ def plan():
             or os.environ["VISIBILITY"] != "public"
         ):
             raise SystemExit("Publishing requires the public upstream repository")
-        if core.get("publish", True) not in (True, ["crates-io"]):
-            raise SystemExit("Publishing is disabled in Cargo.toml")
+        if core.get("publish") != ["crates-io"]:
+            raise SystemExit("Restrict the root crate to crates.io before publishing")
         tag_object = signed_tag(tag)
     elif os.environ.get("PUBLISH_CRATE") == "true":
         raise SystemExit("Leave the crates.io checkbox clear for a rehearsal")

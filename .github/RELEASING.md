@@ -9,7 +9,8 @@ and the Rust checkbox clear. The equivalent command from a checkout is
 gh workflow run release.yml --ref main -f publish_tag= -f publish_crate=false
 ```
 
-No tag, registry account or signing key is needed. Pushes and pull requests
+Run this workflow as the repository owner. No tag, registry account or
+signing key is needed for a rehearsal. Pull requests and pushes to `main`
 run ordinary CI. Only a manual dispatch starts this workflow.
 
 The rehearsal runs both CI workflows against the dispatch commit. It packages
@@ -18,28 +19,47 @@ records their SHA-256 checksums in the summary and the candidate artifact.
 Download the artifact, unpack it and run `shasum -a 256 -c SHA256SUMS` from
 its root. The approval, registry and GitHub Release jobs should be skipped.
 
-## Enable live releases later
+## Check repository settings when going public
+
+As soon as the repository is public, verify these settings on GitHub.
+
+- **Security reports.** In **Settings → Advanced Security**, enable private
+  vulnerability reporting so contributors can use the form linked from
+  [the security policy](SECURITY.md). Confirm that the dependency graph,
+  Dependabot alerts and Dependabot security updates are enabled.
+- **Pull requests.** Require a pull request for every change to `main`.
+  Require signed commits, resolved conversations and an up-to-date branch
+  passing `native-ci` and `python-ci`. While the owner is the only writer,
+  set required approvals to zero and leave **Require review from Code Owners**
+  off. The owner cannot approve their own pull requests. Revisit these
+  settings before granting write access to anyone else.
+- **Tags.** Use two rulesets covering all tags. Restrict creation in the
+  first and grant only the owner a bypass. Restrict updates and deletions
+  in the second with no bypass. A bypass applies to every rule in its
+  ruleset, so keeping them separate prevents the owner from moving a tag.
+- **Releases.** Enable immutable releases. If a future release includes
+  downloadable assets, attach them before publishing the release.
+- **Environments.** In **Settings → Environments**, restrict `release`,
+  `crates-io` and `pypi` to the `main` branch. Disable administrator bypass.
+  Require the owner's approval on `release` and leave **Prevent self-review**
+  off so the owner can approve a deployment they initiated.
+
+## Prepare the first live release
 
 You can rehearse while the repository is private. The workflow requires
 a public repository for a live release. A local `cargo publish` can upload
 `moments` to crates.io even while the repository is private.
 
-Complete these steps when preparing the first public release.
-
-1. Make the repository public. In **Settings → Environments**, configure
-   `release` with a required reviewer. If you both dispatch and approve, leave
-   **Prevent self-review** off. Restrict deployments for `release`, `crates-io`
-   and `pypi` to the `main` branch. Protect release tags against changes.
-2. Set the repository Actions variable `RELEASE_SSH_PUBLIC_KEY` to the
+1. Set the repository Actions variable `RELEASE_SSH_PUBLIC_KEY` to the
    single-line SSH **public** key used for release tags. Never store the
    private key or a registry token in the workflow.
-3. On [PyPI](https://pypi.org/manage/account/publishing/), configure a
+2. On [PyPI](https://pypi.org/manage/account/publishing/), configure a
    pending Trusted Publisher for `moments-py`, owner `alvarezamaya`, repository
    `moments`, workflow `release.yml` and environment `pypi`.
-4. Check that the root manifest allows only `publish = ["crates-io"]` and
+3. Check that the root manifest allows only `publish = ["crates-io"]` and
    both binding crates keep `publish = false`. Check that all three package
    versions match the intended stable `X.Y.Z` release. If you change them,
-   refresh both lockfiles, commit the changes and push to `main`.
+   refresh both lockfiles and merge the changes through a pull request.
 
 ## Publish from a clean checkout
 

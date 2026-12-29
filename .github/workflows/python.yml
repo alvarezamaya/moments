@@ -2,6 +2,7 @@ name: Python distributions
 
 on:
   push:
+    branches: [main]
   pull_request:
   workflow_dispatch:
   workflow_call:
@@ -84,3 +85,17 @@ jobs:
           name: python-${{ matrix.os }}
           path: dist/
           if-no-files-found: error
+
+  # Keep the required check name independent of the platform matrix.
+  python-ci:
+    name: python-ci
+    needs: [wheels]
+    if: always()
+    permissions: {}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    steps:
+      - name: Require every wheel build and test to pass
+        env:
+          WHEELS: ${{ needs.wheels.result }}
+        run: test "$WHEELS" = success
