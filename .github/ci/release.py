@@ -26,7 +26,9 @@ def signed_tag(tag):
         raise SystemExit("Tag does not point to the workflow commit")
 
     key = os.environ.get("RELEASE_KEY", "").strip()
-    if not key.startswith("ssh-") or len(key.splitlines()) != 1:
+    # Accept plain OpenSSH keys, including FIDO security keys. Git verifies
+    # the signature against the single key in the Git namespace below.
+    if len(key.splitlines()) != 1 or not key.startswith(("ssh-", "ecdsa-sha2-", "sk-")):
         raise SystemExit("Configure RELEASE_SSH_PUBLIC_KEY with one public signing key")
     with tempfile.TemporaryDirectory() as tmp:
         allowed = Path(tmp, "allowed_signers")

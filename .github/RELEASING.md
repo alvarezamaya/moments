@@ -6,7 +6,7 @@ Open **Actions → Release → Run workflow**, select `main`, leave the tag empt
 and the Rust checkbox clear. The equivalent command from a checkout is
 
 ```sh
-gh workflow run release.yml --ref main
+gh workflow run release.yml --ref main -f publish_tag= -f publish_crate=false
 ```
 
 No tag, registry account or signing key is needed. Pushes and pull requests
@@ -49,12 +49,21 @@ Complete these steps when preparing the first public release.
 2. Run **Release** from `main` with the signed tag in the text field. For the
    **first release**, leave the Rust checkbox clear. Wait for the workflow
    to reach `approve`. Review the commit, test results and checksums.
-3. For the first Rust release, verify your crates.io email and create a
-   short-lived `publish-new` token restricted to the exact name `moments`.
-   From the same clean, tagged commit, use `cargo login` and
-   `cargo publish --dry-run --locked -p moments`. Only when ready to publish,
-   run `cargo publish --locked -p moments`. Revoke the token and run
-   `cargo logout`. This upload is independent of GitHub approval.
+3. For the first Rust release, check that `git rev-parse HEAD` matches the
+   commit you reviewed and `git status --short --untracked-files=all` prints
+   nothing. Set `RUST_VERSION` to the version shown in the packaging
+   summary. Check the package from the repository root.
+
+   ```sh
+   rustup toolchain install "$RUST_VERSION" --profile minimal
+   cargo "+$RUST_VERSION" publish --dry-run --locked -p moments
+   ```
+
+   Only when ready to publish, verify your crates.io email and create a
+   short-lived `publish-new` token restricted to `moments`. Run `cargo login`
+   followed by `cargo "+$RUST_VERSION" publish --locked -p moments`.
+   This upload is independent of GitHub approval. Revoke the token and
+   run `cargo logout`.
 4. Approve the `release` deployment. The workflow checks the approval and
    tag, checks the commit recorded in the crate on crates.io, publishes
    the approved Python files via PyPI Trusted Publishing and creates the
@@ -62,10 +71,20 @@ Complete these steps when preparing the first public release.
 
 For **subsequent releases**, configure crates.io Trusted Publishing for the
 same repository and workflow with environment `crates-io`. Check the Rust
-box at dispatch to let CI publish the update after approval. Cargo builds
-the upload from the approved commit. The Python job reuses the tested files.
+box at dispatch to let CI publish the update after approval. Cargo rebuilds
+the upload from the approved commit with the Rust version recorded during
+packaging. The Python job reuses the tested files.
 
-Registry uploads are independent. If a later step fails, inspect the
-registries first. Retry failed jobs only. Leave the Rust box clear on a new
-dispatch if that crate version is already present at the same commit.
-Never move a published tag or overwrite a version.
+## Recover from a partial release
+
+Check both registries before retrying. Never move a published tag or
+overwrite a version.
+
+- If the Rust upload succeeded but the download check failed, rerunning
+  the `crate` job with the Rust box checked would attempt a second upload.
+  Confirm the published commit, then dispatch again with the same tag and
+  the Rust box clear.
+- If PyPI already has files, compare their SHA-256 checksums with the
+  approved bundle. Only upload missing files from that bundle.
+- If only the GitHub Release failed, check whether it exists before
+  retrying that job.
