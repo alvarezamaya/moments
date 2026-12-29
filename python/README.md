@@ -14,6 +14,9 @@ In a virtual environment with GIL-enabled CPython 3.11 or later, install
 python -m pip install moments-py
 ```
 
+The macOS `universal2` wheel includes native code for both Apple silicon
+and Intel Macs. We run the macOS tests on Apple silicon only.
+
 ## Merge and remove a batch
 
 Import `moments_py` with an underscore. In this example, the large value

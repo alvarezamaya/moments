@@ -28,6 +28,8 @@ cargo add moments
 The crate requires Rust 1.86 or later and the standard library. Its only
 runtime dependency is `smallvec`. The license is Apache-2.0.
 
+On macOS, we test on Apple silicon. Support for Intel Macs is best effort.
+
 ## Merge and remove a batch
 
 The observations `1.0`, `2.0` and `3.0` sum to 6. What happens when
