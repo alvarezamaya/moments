@@ -1,0 +1,10 @@
+Checks: >
+  -*,
+  clang-analyzer-core.*,
+  clang-analyzer-unix.*,
+  performance-*,
+  bugprone-sizeof-expression,
+  bugprone-dangling-handle,
+  bugprone-narrowing-conversions
+WarningsAsErrors: '*'
+HeaderFilterRegex: '(^|.*/)ffi/include/.*'

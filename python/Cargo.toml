@@ -1,0 +1,16 @@
+[package]
+name = "moments-py"
+description = "Python interface to incremental exact moments"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.86"
+license = "Apache-2.0"
+publish = false
+
+[lib]
+name = "moments_py"
+crate-type = ["cdylib"]
+
+[dependencies]
+moments = { path = ".." }
+pyo3 = { version = "0.30.1", features = ["abi3-py311"] }
